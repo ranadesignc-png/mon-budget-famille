@@ -1,0 +1,13 @@
+MON BUDGET FAMILLE — PWA
+
+1. Héberger tous les fichiers du dossier sur une adresse HTTPS (Netlify, GitHub Pages ou hébergement web).
+2. Sur l'iPhone 16, ouvrir l'adresse dans Safari.
+3. Appuyer sur Partager > Sur l'écran d'accueil.
+4. Si proposé, activer « Ouvrir comme app web », puis Ajouter.
+5. Ouvrir l'icône une première fois avec Internet pour mettre les fichiers en cache.
+
+IMPORTANT : le cache permet de lancer l'application hors connexion, mais ne synchronise pas
+les stocks et dépenses avec iCloud. Les données restent dans le stockage local de l'app.
+Faire régulièrement une sauvegarde depuis l'onglet Budget et conserver le fichier dans iCloud Drive.
+
+Pour publier une nouvelle version, changer CACHE_NAME dans sw.js (v1 vers v2), puis redéployer.
