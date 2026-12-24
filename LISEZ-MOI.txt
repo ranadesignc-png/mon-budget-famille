@@ -1,13 +1,26 @@
-MON BUDGET FAMILLE — VERSION 2
+MAISON OS — VERSION 4 LOCALE IPHONE
 
-Fichiers à publier à la racine de GitHub Pages :
-- index.html
-- manifest.webmanifest
-- sw.js
-- dossier icons/
+Contenu du paquet
+- index.html : application
+- manifest.webmanifest : configuration PWA
+- sw.js : cache hors connexion
+- icons/ : icônes de l'application
 
-Fonctions : tableau de bord sombre, actions rapides, stocks et liste de courses, dépenses attribuées à une personne, filtres, graphiques locaux par personne/catégorie/semaine, assistant de suggestions à règles locales, budgets modifiables, export CSV, sauvegarde/restauration JSON.
+INSTALLATION
+1. Décompressez le ZIP.
+2. Publiez le CONTENU du dossier sur GitHub Pages (branche main, dossier root).
+3. Ouvrez l'URL GitHub Pages dans Safari sur l'iPhone.
+4. Safari > Partager > Sur l'écran d'accueil.
+5. Lancez l'application depuis son icône.
 
-Mise à jour GitHub : remplacer les anciens fichiers par ceux de cette archive (y compris sw.js et manifest.webmanifest), puis Commit changes. Le Service Worker v2 actualise le cache. Si l'ancienne version reste visible, fermer l'application, ouvrir son URL dans Safari et actualiser.
+STOCKAGE ET CONFIDENTIALITE
+- Les données sont conservées dans IndexedDB sur cet appareil.
+- Aucune synchronisation cloud et aucun compte ne sont utilisés.
+- Les photos et PDF ajoutés sont stockés localement.
+- Faites régulièrement une sauvegarde complète depuis Outils > Exporter tout.
+- Gardez une copie du fichier de sauvegarde dans Fichiers ou sur un support externe.
+- Ne videz pas les données Safari et ne désinstallez pas l'application sans sauvegarde.
+- La migration de l'ancienne version tente de récupérer les données localStorage si elles existent dans le même navigateur/origine.
 
-Les données sont stockées dans localStorage sur l'appareil/navigateur. GitHub Pages n'est pas une base de données et ne synchronise pas les dépenses entre appareils. Exporter régulièrement une sauvegarde JSON. Après installation sur l'écran d'accueil, utiliser cette même application installée pour saisir les données.
+NOTE
+Le cache hors connexion fonctionne après le premier chargement complet. Les rappels sont visibles à l'ouverture de l'application ; aucune notification push n'est envoyée en arrière-plan.
