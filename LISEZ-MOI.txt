@@ -1,26 +1,15 @@
-MAISON OS — VERSION 4 LOCALE IPHONE
+MAISON OS — VERSION 1.0
 
-Contenu du paquet
-- index.html : application
-- manifest.webmanifest : configuration PWA
-- sw.js : cache hors connexion
-- icons/ : icônes de l'application
+Fichiers : index.html, manifest.webmanifest, sw.js, icons/
+Application HTML/CSS/JavaScript sans framework ni serveur de données.
+Les opérations et photos sont conservées dans le stockage local du navigateur (localStorage).
+Aucun compte, aucune synchronisation cloud. Exporter régulièrement une sauvegarde JSON.
 
-INSTALLATION
-1. Décompressez le ZIP.
-2. Publiez le CONTENU du dossier sur GitHub Pages (branche main, dossier root).
-3. Ouvrez l'URL GitHub Pages dans Safari sur l'iPhone.
-4. Safari > Partager > Sur l'écran d'accueil.
-5. Lancez l'application depuis son icône.
+Installation iPhone 16 :
+1. Héberger le dossier sur un site HTTPS statique (ex. GitHub Pages).
+2. Ouvrir l'adresse dans Safari.
+3. Partager > Sur l'écran d'accueil.
+4. Ouvrir Maison OS depuis son icône.
 
-STOCKAGE ET CONFIDENTIALITE
-- Les données sont conservées dans IndexedDB sur cet appareil.
-- Aucune synchronisation cloud et aucun compte ne sont utilisés.
-- Les photos et PDF ajoutés sont stockés localement.
-- Faites régulièrement une sauvegarde complète depuis Outils > Exporter tout.
-- Gardez une copie du fichier de sauvegarde dans Fichiers ou sur un support externe.
-- Ne videz pas les données Safari et ne désinstallez pas l'application sans sauvegarde.
-- La migration de l'ancienne version tente de récupérer les données localStorage si elles existent dans le même navigateur/origine.
-
-NOTE
-Le cache hors connexion fonctionne après le premier chargement complet. Les rappels sont visibles à l'ouverture de l'application ; aucune notification push n'est envoyée en arrière-plan.
+La première ouverture doit être faite avec Internet pour charger et mettre en cache les fichiers.
+Les données restent sur cet iPhone et ne sont pas envoyées à l'hébergement.

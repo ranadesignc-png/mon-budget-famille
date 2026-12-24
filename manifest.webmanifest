@@ -1,15 +1,1 @@
-{
-  "name": "Maison OS — Budget & Vie familiale",
-  "short_name": "Maison OS",
-  "description": "Budget familial, stock, voiture, factures et abonnements en local.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
-  "orientation": "portrait",
-  "icons": [
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}
-  ]
-}
+{"name":"Maison OS — Gestion familiale","short_name":"Maison OS","start_url":"./index.html","display":"standalone","background_color":"#071426","theme_color":"#071426","lang":"fr","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}]}
