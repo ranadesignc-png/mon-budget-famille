@@ -1,13 +1,13 @@
-MON BUDGET FAMILLE — PWA
+MON BUDGET FAMILLE — VERSION 2
 
-1. Héberger tous les fichiers du dossier sur une adresse HTTPS (Netlify, GitHub Pages ou hébergement web).
-2. Sur l'iPhone 16, ouvrir l'adresse dans Safari.
-3. Appuyer sur Partager > Sur l'écran d'accueil.
-4. Si proposé, activer « Ouvrir comme app web », puis Ajouter.
-5. Ouvrir l'icône une première fois avec Internet pour mettre les fichiers en cache.
+Fichiers à publier à la racine de GitHub Pages :
+- index.html
+- manifest.webmanifest
+- sw.js
+- dossier icons/
 
-IMPORTANT : le cache permet de lancer l'application hors connexion, mais ne synchronise pas
-les stocks et dépenses avec iCloud. Les données restent dans le stockage local de l'app.
-Faire régulièrement une sauvegarde depuis l'onglet Budget et conserver le fichier dans iCloud Drive.
+Fonctions : tableau de bord sombre, actions rapides, stocks et liste de courses, dépenses attribuées à une personne, filtres, graphiques locaux par personne/catégorie/semaine, assistant de suggestions à règles locales, budgets modifiables, export CSV, sauvegarde/restauration JSON.
 
-Pour publier une nouvelle version, changer CACHE_NAME dans sw.js (v1 vers v2), puis redéployer.
+Mise à jour GitHub : remplacer les anciens fichiers par ceux de cette archive (y compris sw.js et manifest.webmanifest), puis Commit changes. Le Service Worker v2 actualise le cache. Si l'ancienne version reste visible, fermer l'application, ouvrir son URL dans Safari et actualiser.
+
+Les données sont stockées dans localStorage sur l'appareil/navigateur. GitHub Pages n'est pas une base de données et ne synchronise pas les dépenses entre appareils. Exporter régulièrement une sauvegarde JSON. Après installation sur l'écran d'accueil, utiliser cette même application installée pour saisir les données.
