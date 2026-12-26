@@ -1,16 +1,10 @@
-# HOME OS — Mon Budget Famille
+# HOME OS — version de test
 
-Application web monopage en HTML/CSS/JavaScript, conçue pour GitHub Pages et iPhone.
+1. Remplacer le fichier `index.html` à la racine du dépôt GitHub Pages par celui de cette archive.
+2. Publier le commit puis ouvrir le site sur le même iPhone et dans le même navigateur.
+3. Ne pas réimporter l’ancienne sauvegarde si les données sont déjà présentes : la version conserve les données locales du navigateur.
+4. Avant tout changement important, exporter une sauvegarde JSON et la garder privée (ne pas la publier sur GitHub).
 
-## Publication GitHub Pages
-1. Décompresser ce ZIP.
-2. Dans le dépôt `mon-budget-famille`, remplacer/ajouter `index.html` à la racine (pas dans un sous-dossier).
-3. Commit les changements sur la branche `main`.
-4. Dans Settings → Pages, choisir `Deploy from a branch`, branche `main`, dossier `/(root)`.
-5. Ouvrir https://ranadesignc-png.github.io/mon-budget-famille/ dans Safari.
+Cette version ajoute la transparence du calcul des charges réservées : chaque charge prise en compte est affichée avec sa date et son montant. Le solde de départ et les données locales ne sont pas écrasés par le déploiement.
 
-## Données personnelles
-Les données HOME OS sont conservées dans le stockage local du navigateur. Exporter régulièrement une sauvegarde JSON depuis l'application. Ne jamais publier une sauvegarde JSON contenant des dépenses, dettes, revenus ou informations familiales dans un dépôt public.
-
-## Mise à jour
-Avant chaque remplacement de `index.html`, exporter une sauvegarde JSON depuis l'application. Après mise à jour, ouvrir l'application et vérifier les données. En cas de changement de navigateur ou d'effacement des données Safari, restaurer la sauvegarde JSON.
+Note : GitHub Pages héberge le code statique. Les données financières restent dans le stockage local du navigateur de l’appareil ; elles ne sont pas synchronisées entre appareils.
