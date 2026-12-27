@@ -1,28 +1,29 @@
-FAMILY GUARD v1.3 — GitHub Pages
+FAMILY GUARD v1.4 — GitHub Pages
 
 CONTENU
-- index.html : application complète, sans framework ni installation.
-- donnees_initiales.js : données de départ (conservées depuis la version précédente).
+- index.html : application complète HTML/CSS/JS, sans framework ni installation.
+- donnees_initiales.js : données de départ conservées.
 
 INSTALLATION
-1. Décompressez cette archive.
-2. Remplacez index.html et donnees_initiales.js à la racine du dépôt GitHub Pages.
+1. Décompressez l’archive.
+2. Remplacez les fichiers à la racine du dépôt GitHub Pages.
 3. Ne placez pas les fichiers dans un sous-dossier.
-4. Ouvrez l'application avec un paramètre anti-cache, par exemple ?v=13.
+4. Ouvrez l’application avec un paramètre anti-cache, par exemple ?v=14.
 
-DONNÉES
-- La clé localStorage family_guard_v1 est conservée pour retrouver les données locales de v1.2.
-- Avant toute mise à jour, exportez une sauvegarde JSON depuis l'application.
-- La sauvegarde JSON est locale à l'appareil et au navigateur : elle ne se synchronise pas automatiquement.
-- Pour restaurer, utilisez Importer. Le fichier est contrôlé avant remplacement et une copie actuelle est téléchargée.
+DONNÉES ET MISE À JOUR
+- La clé localStorage family_guard_v1 est conservée pour retrouver les données locales de la v1.3.
+- Exportez une sauvegarde JSON avant toute mise à jour.
+- Les données restent sur l’appareil et le navigateur ; elles ne se synchronisent pas automatiquement.
+- L’import contrôle la structure et télécharge une copie de sécurité avant remplacement.
 
-CHANGEMENTS v1.3
-- Engagements dans les deux sens : à payer et à recevoir.
-- Les remboursements diminuent le disponible ; les encaissements l'augmentent uniquement à réception réelle.
-- Paiement d'une charge : débit du disponible, ajout à l'historique des dépenses et calcul de la prochaine échéance depuis la date de paiement.
-- Annulation d'une dépense : recrédit de la source appropriée et correction du stock associé ; annulation d'un paiement de charge rétablit aussi l'échéance précédente.
-- Dates locales pour éviter le décalage UTC ; échéances mensuelles/trimestrielles protégées en fin de mois.
-- Migration douce des anciennes dettes vers le type « à payer ».
+CHANGEMENTS v1.4
+- Affichage revu : cartes plus lisibles, espacements améliorés, meilleure adaptation iPhone et actions plus accessibles.
+- Dettes et créances séparées en deux panneaux : « Ce que je dois payer » et « Ce qu’on me doit ».
+- Indicateurs : reste à payer, reste à recevoir et solde net attendu.
+- Chaque engagement peut être modifié, supprimé ou consulté dans son historique.
+- Type d’engagement et montant déjà réglé sont protégés lorsqu’un historique de mouvements existe, afin d’éviter de fausser les soldes.
+- Suppression d’une fiche d’engagement : les mouvements financiers déjà effectués et le disponible ne sont pas modifiés.
+- Réserves et projets présentés dans des cartes distinctes ; projets modifiables et supprimables.
 
 IMPORTANT
-Les montants « déjà payé / déjà reçu » saisis à la création décrivent un historique antérieur : ils ne modifient pas le disponible. Seuls les nouveaux mouvements enregistrés dans l'application le modifient.
+Les montants « déjà payé / déjà reçu » saisis à la création décrivent une situation antérieure et ne modifient pas le disponible. Seuls les nouveaux remboursements ou encaissements enregistrés dans l’application modifient le disponible.
