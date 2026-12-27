@@ -1,31 +1,17 @@
-FAMILY GUARD — Version 1.0
+FAMILY GUARD — Version 1.2
 
-CONTENU
-- index.html : application autonome HTML/CSS/JavaScript.
-- donnees_initiales.js : données utiles reprises de l'export HOME OS (sans reprendre son solde ancien).
+CORRECTION IMPORTANTE
+- Suppression complète des éléments d’interface liés aux 4 semaines (grille, cartes et fonctions).
+- Le tableau de bord affiche uniquement les enveloppes personnalisées que tu crées.
+- Aucune enveloppe hebdomadaire n’est créée automatiquement.
+- La réserve santé chez Maman reste modifiable (ajout, retrait, modification).
 
-DEMARRAGE
-1. Décompresser le ZIP.
-2. Ouvrir index.html dans Safari/Chrome pour un test local.
-3. Pour GitHub Pages, déposer index.html et donnees_initiales.js à la racine du dépôt.
-4. Ouvrir l'adresse GitHub Pages du dépôt.
-
-DONNÉES ET SAUVEGARDE
-- Données stockées dans le navigateur (localStorage), sur cet appareil.
-- Utiliser « Sauvegarde » régulièrement pour exporter un JSON.
-- « Importer » restaure une sauvegarde et remplace les données locales.
-- Pas de compte, serveur ou synchronisation automatique.
+INSTALLATION GITHUB PAGES
+1. Décompresse ce ZIP.
+2. Téléverse index.html et donnees_initiales.js directement à la racine du dépôt (pas dans un sous-dossier).
+3. Accepte le remplacement des anciens fichiers.
+4. Sur iPhone Safari, ouvre l’adresse du site puis recharge la page. Si l’ancienne version apparaît encore : Réglages > Safari > Effacer historique et données de sites, ou ouvre le lien en navigation privée pour vérifier.
+5. L’adresse peut être ouverte avec ?v=12 à la fin pour forcer une nouvelle URL de cache.
 
 IMPORTANT
-- Les soldes de départ sont configurés à 100 DT disponibles et 1 500 DT d'épargne, conformément aux dernières valeurs communiquées.
-- Les 220 DT chez Maman sont conservés comme réserve santé protégée, pas comme dette.
-- Les dettes actives reprises sont Gad (500 DT) et Ziko (300 DT). La dette Mohamed (20 DT) était soldée.
-- Les dépenses historiques de l'ancien export sont importées pour consultation ; elles ne sont pas utilisées pour recalculer les soldes de départ.
-- Les 4 enveloppes sont créées au moment où un revenu est saisi. La répartition est manuelle et doit respecter le revenu reçu.
-- Les notifications sont des alertes visibles dans l'application ; cette version ne déclenche pas de notifications push Safari.
-
-À TESTER
-- Créer un cycle avec un revenu réel et répartir le montant entre les 4 semaines.
-- Enregistrer un achat et vérifier le débit de l'enveloppe et la mise à jour du stock si un produit est lié.
-- Marquer une facture payée et vérifier le calcul de la prochaine échéance.
-- Exporter puis importer une sauvegarde JSON.
+Les données locales de la version précédente sont conservées grâce à la même clé localStorage. Fais une sauvegarde JSON avant remplacement par précaution.
