@@ -74,8 +74,9 @@ header{background:linear-gradient(120deg,#0c1530ee,#211044e8);border-bottom:1px 
 #recList .rec-actions .btn{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:10px 5px;font-size:10px;}
 #recList .rec-actions .btn:disabled{opacity:.4;}
 @media(min-width:600px){#recList .rec-actions{grid-template-columns:repeat(5,minmax(0,1fr));}}
-</style></head><body>
-<header><div class="top"><div><div class="brand">Home <span>OS ✦</span></div><p class="sub">Your family, money & home — in one place</p></div><div class="badge">● HOME OS 8.3 · LOCAL</div></div></header>
+</style><meta name="theme-color" content="#faf9f5">
+</head><body>
+<header><div class="top"><div><div class="brand">Home <span>OS ✦</span></div><p class="sub">Your family, money & home — in one place</p></div><div class="badge">● HOME OS 9.1 · LOCAL</div></div></header>
 <main class="wrap">
 <div class="card global-search"><div class="row"><h3>⌕ Recherche universelle</h3><span class="pill">Tout HOME OS</span></div><input id="globalSearch" type="search" placeholder="Dépense, produit, personne, dette…" oninput="globalSearchRun(this.value)"><div id="globalSearchResults" class="search-results"></div></div>
 
@@ -120,7 +121,7 @@ header{background:linear-gradient(120deg,#0c1530ee,#211044e8);border-bottom:1px 
 </main>
 <div class="modal-backdrop" id="editModal" onclick="if(event.target===this)closeEditor()"><div class="edit-sheet"><div class="row"><div><span class="pill" id="editorType">ÉDITION</span><h3 id="editorTitle">Modifier</h3></div><button class="btn soft" onclick="closeEditor()">✕</button></div><div id="editorFields" class="form"></div><div class="modal-actions"><button class="btn soft" onclick="closeEditor()">Annuler</button><button class="btn primary" onclick="saveEditor()">Enregistrer</button></div></div></div>
 <div class="modal-backdrop" id="recPaymentModal" onclick="if(event.target===this)closeRecurringPayment()"><div class="edit-sheet"><div class="row"><div><span class="pill">CONFIRMATION DE PAIEMENT</span><h3 id="recPayTitle">Paiement</h3></div><button class="btn soft" onclick="closeRecurringPayment()">✕</button></div><p class="hint" id="recPayDue"></p><div class="form"><div class="field full"><label>Montant réellement payé (DT)</label><input id="recPayAmount" type="number" min="0.001" step="0.001"></div><div class="field full"><label>Date réelle du paiement</label><input id="recPayDate" type="date"></div><div class="field full"><label>Note / référence (facultatif)</label><input id="recPayNote" placeholder="Référence, moyen de paiement…"></div></div><div class="modal-actions"><button class="btn soft" onclick="closeRecurringPayment()">Annuler</button><button class="btn primary" onclick="confirmRecurringPayment()">✓ Confirmer le paiement</button></div></div></div>
-<nav class="bottom"><button class="active" data-page="home"><b>◆</b>Accueil</button><button data-page="expenses"><b>☷</b>Opérations</button><button class="plus" onclick="quickAdd()"><b>＋</b><span>Dépense</span></button><button data-page="shopping"><b>🛒</b>Courses</button><button data-page="forecast"><b>◔</b>Budget</button><button data-page="settings"><b>♙</b>Profil</button></nav>
+<nav class="bottom"><button class="active" data-page="home"><b>◆</b>Accueil</button><button data-page="expenses"><b>☷</b>Opérations</button><button onclick="quickAdd()"><b>✎</b>Dépense</button><button data-page="shopping"><b>🛒</b>Courses</button><button data-page="forecast"><b>◔</b>Budget</button><button data-page="settings"><b>♙</b>Profil</button></nav>
 <script>
 const KEY='maisonOS_local_v1';const CATS=['Alimentation','Maison','Ménage & hygiène','Enfants','École','Abonnements','Électricité / eau / gaz','Internet / téléphone','Voiture','Carburant','Santé','Vêtements','Loisirs','Transport','Crédits / dettes','Épargne','Cadeaux','Vacances','Autre'];
 const fresh=()=>({expenses:[],incomes:[],debts:[],recurring:[],members:[{id:1,name:'Famille',role:'Commun'}],stock:[],shopping:[],estimates:[],receipts:[],trash:[],audit:[],stockMovements:[],settings:{monthlyIncome:3190,savingsGoal:10000,savingsCurrent:4200,budgetLimit:1950}});
@@ -263,4 +264,25 @@ const baseRender=render;
 render=function(){mergeCats();baseRender();let c=$('v9');if(!c){c=document.createElement('div');c.id='v9';c.className='panel';document.querySelector('#home .hero').after(c)}c.innerHTML=insights()};
 render();
 </script>
+<style id="claude">
+:root{--bg:#faf9f5;--bg2:#f0eee6;--panel:#fff;--panel2:#fff;--line:#e5e2d9;--txt:#2b2a27;--muted:#6f6d66;--green:#4d7c56;--pink:#c6613f;--blue:#c6613f;--violet:#c6613f;--cyan:#8a6d3b;--orange:#b7791f;--red:#b3402f;--shadow:0 2px 10px #0000000d;color-scheme:light}
+html,body{background:#faf9f5!important;color:#2b2a27!important;overflow-x:hidden}
+*{text-shadow:none!important}
+body *:not(input):not(select):not(textarea):not(button):not(.progress i){color:#2b2a27!important;-webkit-text-fill-color:currentColor!important}
+body *:not(.progress i):not(.modal):not([class*="overlay"]){background-image:none!important}
+body::before,body::after,.hero::before,.hero::after{display:none!important}
+header,nav.bottom,.top,.topbar{background:#faf9f5!important;border-color:#e5e2d9!important}
+.hero,.panel,.card,#v9,.list-item,[class*="search"],.modal>div{background-color:#fff!important;border:1px solid #e5e2d9!important;box-shadow:var(--shadow)!important}
+#v9{padding:16px;border-radius:20px;margin:14px 0;text-align:center}
+#v9 .list-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;text-align:left}
+.hero{text-align:center}.hero .row{justify-content:center!important;flex-wrap:wrap}
+h1,h2,h3,.big{font-family:ui-serif,Georgia,serif!important}
+input,select,textarea{background:#fff!important;color:#2b2a27!important;border:1px solid #d8d4c8!important}
+button,.tag,.badge{background:#f0eee6!important;color:#2b2a27!important;border-color:#e5e2d9!important;box-shadow:none!important}
+.btn.primary,nav.tabs button.active{background:#c6613f!important;color:#fff!important}
+nav.bottom button{background:transparent!important}nav.bottom button.active,nav.bottom button.active b{color:#c6613f!important}
+.progress i{background:#c6613f!important}
+header,header *{background:transparent!important}header{background:#faf9f5!important}[class*="search"] span{background:#f0eee6!important}
+nav.bottom{left:0;right:0;width:100%;max-width:100%;transform:none;grid-template-columns:repeat(6,minmax(0,1fr))!important;justify-items:center}
+</style>
 </body></html>
