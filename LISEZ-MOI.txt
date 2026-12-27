@@ -1,15 +1,31 @@
-MAISON OS — VERSION 1.0
+FAMILY GUARD — Version 1.0
 
-Fichiers : index.html, manifest.webmanifest, sw.js, icons/
-Application HTML/CSS/JavaScript sans framework ni serveur de données.
-Les opérations et photos sont conservées dans le stockage local du navigateur (localStorage).
-Aucun compte, aucune synchronisation cloud. Exporter régulièrement une sauvegarde JSON.
+CONTENU
+- index.html : application autonome HTML/CSS/JavaScript.
+- donnees_initiales.js : données utiles reprises de l'export HOME OS (sans reprendre son solde ancien).
 
-Installation iPhone 16 :
-1. Héberger le dossier sur un site HTTPS statique (ex. GitHub Pages).
-2. Ouvrir l'adresse dans Safari.
-3. Partager > Sur l'écran d'accueil.
-4. Ouvrir Maison OS depuis son icône.
+DEMARRAGE
+1. Décompresser le ZIP.
+2. Ouvrir index.html dans Safari/Chrome pour un test local.
+3. Pour GitHub Pages, déposer index.html et donnees_initiales.js à la racine du dépôt.
+4. Ouvrir l'adresse GitHub Pages du dépôt.
 
-La première ouverture doit être faite avec Internet pour charger et mettre en cache les fichiers.
-Les données restent sur cet iPhone et ne sont pas envoyées à l'hébergement.
+DONNÉES ET SAUVEGARDE
+- Données stockées dans le navigateur (localStorage), sur cet appareil.
+- Utiliser « Sauvegarde » régulièrement pour exporter un JSON.
+- « Importer » restaure une sauvegarde et remplace les données locales.
+- Pas de compte, serveur ou synchronisation automatique.
+
+IMPORTANT
+- Les soldes de départ sont configurés à 100 DT disponibles et 1 500 DT d'épargne, conformément aux dernières valeurs communiquées.
+- Les 220 DT chez Maman sont conservés comme réserve santé protégée, pas comme dette.
+- Les dettes actives reprises sont Gad (500 DT) et Ziko (300 DT). La dette Mohamed (20 DT) était soldée.
+- Les dépenses historiques de l'ancien export sont importées pour consultation ; elles ne sont pas utilisées pour recalculer les soldes de départ.
+- Les 4 enveloppes sont créées au moment où un revenu est saisi. La répartition est manuelle et doit respecter le revenu reçu.
+- Les notifications sont des alertes visibles dans l'application ; cette version ne déclenche pas de notifications push Safari.
+
+À TESTER
+- Créer un cycle avec un revenu réel et répartir le montant entre les 4 semaines.
+- Enregistrer un achat et vérifier le débit de l'enveloppe et la mise à jour du stock si un produit est lié.
+- Marquer une facture payée et vérifier le calcul de la prochaine échéance.
+- Exporter puis importer une sauvegarde JSON.
