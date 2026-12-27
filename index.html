@@ -74,9 +74,9 @@ header{background:linear-gradient(120deg,#0c1530ee,#211044e8);border-bottom:1px 
 #recList .rec-actions .btn{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:10px 5px;font-size:10px;}
 #recList .rec-actions .btn:disabled{opacity:.4;}
 @media(min-width:600px){#recList .rec-actions{grid-template-columns:repeat(5,minmax(0,1fr));}}
-</style><meta name="theme-color" content="#f2f2f7">
+</style><meta name="theme-color" content="#0f1115">
 </head><body>
-<header><div class="top"><div><div class="brand">Home <span>OS ✦</span></div><p class="sub">Your family, money & home — in one place</p></div><div class="badge">● HOME OS 11 · LOCAL</div></div></header>
+<header><div class="top"><div><div class="brand">Home <span>OS ✦</span></div><p class="sub">Your family, money & home — in one place</p></div><div class="badge">● HOME OS 11.1 · LOCAL</div></div></header>
 <main class="wrap">
 <div class="card global-search"><div class="row"><h3>⌕ Recherche universelle</h3><span class="pill">Tout HOME OS</span></div><input id="globalSearch" type="search" placeholder="Dépense, produit, personne, dette…" oninput="globalSearchRun(this.value)"><div id="globalSearchResults" class="search-results"></div></div>
 
@@ -334,4 +334,24 @@ document.querySelectorAll('#quick button,nav.bottom button').forEach(b=>{const n
 const legend=document.createElement('p');legend.className='hint';legend.textContent='🟢 Tout va bien · 🟠 Attention · 🔴 Dépassement';document.querySelector('#quick').after(legend);
 </script>
 <style>header,header *{background-image:none!important}header::before,header::after{display:none!important}[class*=search] span{background:#e9e9ee!important}</style>
+<style id="dark">
+:root{--bg:#0f1115;--bg2:#1c1f26;--panel:#1c1f26;--panel2:#242833;--line:#353a47;--txt:#f5f6f8;--muted:#b7bcc8;--green:#4ade80;--blue:#60a5fa;--cyan:#60a5fa;--orange:#ffb340;--red:#ff6b61;color-scheme:dark}
+html,body,header{background:#0f1115!important;color:#f5f6f8!important}
+body .brand,body .brand span,body h1,body h2,body h3,body p,body label,body small,body b,body span,body summary,body .hint,body .big,body .list-item,body .list-item div,body td,body th{color:#f5f6f8!important;-webkit-text-fill-color:currentColor!important}
+body .hint,body small,body .sub{color:#b7bcc8!important}
+body .hero,body .panel,body .card,body #v9,body #food,body .list-item,body .env,body .modal>div,body #quick button,body nav.tabs.open,body nav.bottom{background:#1c1f26!important;border-color:#353a47!important;box-shadow:none!important}
+body .hero{border-top-color:var(--core)!important}body #v9{border-top-color:#60a5fa!important}body #food{border-top-color:#ffb340!important}
+body .list-item,body .env{background:#242833!important}
+body input,body select,body textarea{background:#242833!important;color:#f5f6f8!important;border-color:#4a5061!important;font-size:16px!important;min-height:46px;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+body input[type=checkbox],body input[type=radio]{width:22px;min-height:22px}
+body input::placeholder,body textarea::placeholder{color:#8d93a3!important}
+body .btn,body .tag,body .badge,body nav.tabs button,body [class*=search] span{background:#2d3240!important;color:#f5f6f8!important}
+body .btn.primary{background:#2563eb!important}body nav.tabs button.active{background:#1e3a8a!important}
+body #quick button,body nav.bottom button{color:#f5f6f8!important}body nav.bottom button.active{color:#60a5fa!important}
+body #available{color:var(--core)!important}body[data-state=ok] #available{color:#4ade80!important}body .gauge{background:#3a4050}
+body .list-item{flex-wrap:wrap;gap:8px;min-width:0;overflow-wrap:anywhere}
+@media(max-width:430px){body .field,body .field.full{grid-column:1/-1}}
+body nav.bottom{padding-bottom:max(6px,env(safe-area-inset-bottom))}body main{padding-bottom:110px}
+</style>
+<style>#envelopes .panel{padding:16px}#recList .list-item{flex-direction:column;align-items:stretch;padding:14px!important;margin:10px 0;font-size:15px}#recList .btn{margin:4px 2px}</style>
 </body></html>
