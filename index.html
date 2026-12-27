@@ -74,13 +74,14 @@ header{background:linear-gradient(120deg,#0c1530ee,#211044e8);border-bottom:1px 
 #recList .rec-actions .btn{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:10px 5px;font-size:10px;}
 #recList .rec-actions .btn:disabled{opacity:.4;}
 @media(min-width:600px){#recList .rec-actions{grid-template-columns:repeat(5,minmax(0,1fr));}}
-</style><meta name="theme-color" content="#faf9f5">
+</style><meta name="theme-color" content="#07110f">
 </head><body>
-<header><div class="top"><div><div class="brand">Home <span>OS ✦</span></div><p class="sub">Your family, money & home — in one place</p></div><div class="badge">● HOME OS 9.1 · LOCAL</div></div></header>
+<header><div class="top"><div><div class="brand">Home <span>OS ✦</span></div><p class="sub">Your family, money & home — in one place</p></div><div class="badge">● HOME OS 10.2 · LOCAL</div></div></header>
 <main class="wrap">
 <div class="card global-search"><div class="row"><h3>⌕ Recherche universelle</h3><span class="pill">Tout HOME OS</span></div><input id="globalSearch" type="search" placeholder="Dépense, produit, personne, dette…" oninput="globalSearchRun(this.value)"><div id="globalSearchResults" class="search-results"></div></div>
 
 <nav class="tabs"><button class="active" data-page="home">Résumé</button><button data-page="assistant">🧠 Assistant</button><button data-page="expenses">Transactions</button><button data-page="forecast">Prévisions</button><button data-page="debts">Dettes</button><button data-page="recurring">Charges fixes</button><button data-page="family">Famille</button><button data-page="homeStock">Stock</button><button data-page="shopping">Courses</button><button data-page="settings">Réglages</button></nav>
+<section id="envelopes" class="page"><div class="panel"><h2>Enveloppes du mois</h2><p class="hint">Chaque dépense se déduit automatiquement de son enveloppe. Rien à ressaisir.</p><div id="envList"></div><button class="btn primary" onclick="envEdit()">Nouvelle enveloppe</button> <button class="btn soft" onclick="envAuto()">Me proposer un plan</button></div></section>
 <section id="home" class="page active">
  <div class="hero"><div class="row"><div><h2>Bonjour 👋 Voici ta situation</h2><p id="monthName">Ce mois-ci</p></div><span class="badge">FINANCE OVERVIEW</span></div><div class="hint" style="margin-top:14px">Solde prévisionnel disponible</div><div class="big" id="available">0,00 DT</div><div class="row"><span class="tag" id="balanceTrend">Après dépenses et charges connues</span><span class="hint" id="incomeLabel">Revenus : 0 DT</span></div><div class="progress"><i id="incomeProgress"></i></div><div class="row"><span class="hint" id="expenseLabel">Dépenses : 0 DT</span><span class="hint">du revenu mensuel</span></div></div>
  <div class="grid"><div class="metric green"><small>↗ Revenus</small><strong id="mIncome">0 DT</strong><em>Ce mois</em></div><div class="metric pink"><small>↘ Dépenses</small><strong id="mSpent">0 DT</strong><em>Payées ce mois</em></div><div class="metric blue"><small>◈ Épargne</small><strong id="mSaved">0 DT</strong><em id="goalCaption">Sur 10 000 DT</em></div></div>
@@ -121,7 +122,7 @@ header{background:linear-gradient(120deg,#0c1530ee,#211044e8);border-bottom:1px 
 </main>
 <div class="modal-backdrop" id="editModal" onclick="if(event.target===this)closeEditor()"><div class="edit-sheet"><div class="row"><div><span class="pill" id="editorType">ÉDITION</span><h3 id="editorTitle">Modifier</h3></div><button class="btn soft" onclick="closeEditor()">✕</button></div><div id="editorFields" class="form"></div><div class="modal-actions"><button class="btn soft" onclick="closeEditor()">Annuler</button><button class="btn primary" onclick="saveEditor()">Enregistrer</button></div></div></div>
 <div class="modal-backdrop" id="recPaymentModal" onclick="if(event.target===this)closeRecurringPayment()"><div class="edit-sheet"><div class="row"><div><span class="pill">CONFIRMATION DE PAIEMENT</span><h3 id="recPayTitle">Paiement</h3></div><button class="btn soft" onclick="closeRecurringPayment()">✕</button></div><p class="hint" id="recPayDue"></p><div class="form"><div class="field full"><label>Montant réellement payé (DT)</label><input id="recPayAmount" type="number" min="0.001" step="0.001"></div><div class="field full"><label>Date réelle du paiement</label><input id="recPayDate" type="date"></div><div class="field full"><label>Note / référence (facultatif)</label><input id="recPayNote" placeholder="Référence, moyen de paiement…"></div></div><div class="modal-actions"><button class="btn soft" onclick="closeRecurringPayment()">Annuler</button><button class="btn primary" onclick="confirmRecurringPayment()">✓ Confirmer le paiement</button></div></div></div>
-<nav class="bottom"><button class="active" data-page="home"><b>◆</b>Accueil</button><button data-page="expenses"><b>☷</b>Opérations</button><button onclick="quickAdd()"><b>✎</b>Dépense</button><button data-page="shopping"><b>🛒</b>Courses</button><button data-page="forecast"><b>◔</b>Budget</button><button data-page="settings"><b>♙</b>Profil</button></nav>
+<nav class="bottom"><button class="active" data-page="home"><b>⬢</b>Accueil</button><button data-page="expenses"><b>≣</b>Opérations</button><button onclick="quickAdd()"><b>✎</b>Dépense</button><button data-page="envelopes"><b>✉</b>Enveloppes</button><button data-page="shopping"><b>⛶</b>Courses</button><button onclick="toggleMenu()"><b>▦</b>Menu</button></nav>
 <script>
 const KEY='maisonOS_local_v1';const CATS=['Alimentation','Maison','Ménage & hygiène','Enfants','École','Abonnements','Électricité / eau / gaz','Internet / téléphone','Voiture','Carburant','Santé','Vêtements','Loisirs','Transport','Crédits / dettes','Épargne','Cadeaux','Vacances','Autre'];
 const fresh=()=>({expenses:[],incomes:[],debts:[],recurring:[],members:[{id:1,name:'Famille',role:'Commun'}],stock:[],shopping:[],estimates:[],receipts:[],trash:[],audit:[],stockMovements:[],settings:{monthlyIncome:3190,savingsGoal:10000,savingsCurrent:4200,budgetLimit:1950}});
@@ -264,25 +265,62 @@ const baseRender=render;
 render=function(){mergeCats();baseRender();let c=$('v9');if(!c){c=document.createElement('div');c.id='v9';c.className='panel';document.querySelector('#home .hero').after(c)}c.innerHTML=insights()};
 render();
 </script>
-<style id="claude">
-:root{--bg:#faf9f5;--bg2:#f0eee6;--panel:#fff;--panel2:#fff;--line:#e5e2d9;--txt:#2b2a27;--muted:#6f6d66;--green:#4d7c56;--pink:#c6613f;--blue:#c6613f;--violet:#c6613f;--cyan:#8a6d3b;--orange:#b7791f;--red:#b3402f;--shadow:0 2px 10px #0000000d;color-scheme:light}
-html,body{background:#faf9f5!important;color:#2b2a27!important;overflow-x:hidden}
-*{text-shadow:none!important}
-body *:not(input):not(select):not(textarea):not(button):not(.progress i){color:#2b2a27!important;-webkit-text-fill-color:currentColor!important}
-body *:not(.progress i):not(.modal):not([class*="overlay"]){background-image:none!important}
-body::before,body::after,.hero::before,.hero::after{display:none!important}
-header,nav.bottom,.top,.topbar{background:#faf9f5!important;border-color:#e5e2d9!important}
-.hero,.panel,.card,#v9,.list-item,[class*="search"],.modal>div{background-color:#fff!important;border:1px solid #e5e2d9!important;box-shadow:var(--shadow)!important}
-#v9{padding:16px;border-radius:20px;margin:14px 0;text-align:center}
-#v9 .list-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;text-align:left}
-.hero{text-align:center}.hero .row{justify-content:center!important;flex-wrap:wrap}
-h1,h2,h3,.big{font-family:ui-serif,Georgia,serif!important}
-input,select,textarea{background:#fff!important;color:#2b2a27!important;border:1px solid #d8d4c8!important}
-button,.tag,.badge{background:#f0eee6!important;color:#2b2a27!important;border-color:#e5e2d9!important;box-shadow:none!important}
-.btn.primary,nav.tabs button.active{background:#c6613f!important;color:#fff!important}
-nav.bottom button{background:transparent!important}nav.bottom button.active,nav.bottom button.active b{color:#c6613f!important}
-.progress i{background:#c6613f!important}
-header,header *{background:transparent!important}header{background:#faf9f5!important}[class*="search"] span{background:#f0eee6!important}
-nav.bottom{left:0;right:0;width:100%;max-width:100%;transform:none;grid-template-columns:repeat(6,minmax(0,1fr))!important;justify-items:center}
+<style id="robot">
+:root{--bg:#07110f;--bg2:#0b1916;--panel:#0e201c;--panel2:#0e201c;--line:#24524a;--txt:#e6fff7;--muted:#8fb8ad;--green:#c6ff3d;--pink:#2ee6c5;--blue:#2ee6c5;--violet:#1f8f7a;--cyan:#2ee6c5;--orange:#ffc233;--red:#ff5d5d;--core:#c6ff3d}
+body[data-state=warn]{--core:#ffc233}body[data-state=alert]{--core:#ff5d5d}
+html,body{overflow-x:hidden;color:var(--txt);background:var(--bg) linear-gradient(#2ee6c50a 1px,transparent 1px) 0 0/100% 24px!important}
+.hero,.panel,.card,#v9{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:4px 22px!important;box-shadow:none!important}
+.hero{border-top:3px solid var(--core)!important}.hero::before,.hero::after{display:none!important}
+#available,.big{font-family:ui-monospace,Menlo,monospace!important;color:var(--core)!important;-webkit-text-fill-color:currentColor;background:none!important}
+h2,h3{font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em}
+.btn,nav button{border-radius:3px 12px!important;min-height:44px}
+.btn.primary{background:#c6ff3d!important;color:#07110f!important}
+#v9{padding:16px;margin:14px 0}#v9 .list-item,.env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:8px 0}
+header{background:#07110f!important;border-color:var(--line)!important}header *:not(h1){background-image:none!important}h1 span{background:none!important;color:#c6ff3d!important;-webkit-text-fill-color:#c6ff3d!important}input,select,textarea{background:#07110f!important;border-color:var(--line)!important}.badge,.tag,.btn.soft,nav.tabs button,[class*=search] span{background:#14302a!important;color:#e6fff7!important;border-color:var(--line)!important}nav.tabs button.active{background:#c6ff3d!important;color:#07110f!important}nav.bottom button.active,nav.bottom button.active b{color:#2ee6c5!important}
+nav.tabs{display:none!important}
+nav.tabs.open{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:10px;right:10px;bottom:90px;max-height:70vh;overflow-y:auto;z-index:50;padding:14px;background:#0b1916;border:1px solid #2ee6c5;border-radius:4px 22px}
+nav.tabs button{width:100%;white-space:normal}
+nav.bottom{grid-template-columns:repeat(6,minmax(0,1fr))!important;background:#0b1916!important}nav.bottom button{font-size:10px;padding:4px 0}
+.env{padding:12px;border:1px solid var(--line);border-radius:3px 14px}.gauge{width:100%;height:10px;background:#07110f}.gauge i{display:block;height:100%}
 </style>
+<script>
+function toggleMenu(){document.querySelector('nav.tabs').classList.toggle('open')}
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('button'))toggleMenu()});
+const envs=()=>data.envelopes=Array.isArray(data.envelopes)?data.envelopes:[];
+const askNum=(q,d)=>{const v=prompt(q,d);if(v===null)return null;const n=Number(v.replace(',','.'));return n>0?n:null};
+function envEdit(id){const e=envs().find(x=>x.id===id);const cat=e?e.name:(prompt('Catégorie ('+CATS.join(', ')+')')||'').trim();if(!cat)return;const name=CATS.find(c=>c.toLowerCase()===cat.toLowerCase());if(!name)return alert('Catégorie inconnue.');const old=e||envs().find(x=>x.name===name),n=askNum('Montant mensuel (DT) pour '+name,old?old.budget:'');if(!n)return;if(old)old.budget=n;else envs().push({id:Date.now(),name,budget:n});persist()}
+function envDel(id){if(confirm('Supprimer cette enveloppe ? Les dépenses restent.')){data.envelopes=envs().filter(x=>x.id!==id);persist()}}
+function envAuto(){const plan={Alimentation:800,Transport:200,Enfants:250,Maison:200,'Santé':100,Autre:150};const miss=Object.entries(plan).filter(([n])=>!envs().some(e=>e.name===n));if(!miss.length)return alert('Ces enveloppes existent déjà.');if(confirm('Plan de départ indicatif (DT/mois), modifiable :\n'+miss.map(x=>x.join(' : ')).join('\n'))){miss.forEach(([name,budget],i)=>envs().push({id:Date.now()+i,name,budget}));persist()}}
+function envRender(){const d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;let worst='ok';
+ $('envList').innerHTML=envs().map(e=>{const cats=e.name==='Transport'?['Transport','Voiture','Carburant']:[e.name],used=sum(currentExpenses().filter(x=>cats.includes(x.cat)&&x.date<=today())),rest=e.budget-used,p=used/e.budget*100;const st=p>100?'alert':p>80?'warn':'ok';if(st==='alert'||(st==='warn'&&worst==='ok'))worst=st;
+ return `<div class="env"><b>${esc(e.name)}</b><b>${fmt(rest)} restants</b><div class="gauge"><i style="width:${Math.min(100,p)}%;background:${st==='alert'?'#ff5d5d':st==='warn'?'#ffc233':'#c6ff3d'}"></i></div><small>${fmt(used)} / ${fmt(e.budget)} · ${rest>0?fmt(rest/left)+' par jour':'Stop : réduis ou transfère depuis une autre enveloppe'}</small><span><button class="btn soft" onclick="envEdit(${Number(e.id)})">Modifier</button> <button class="btn soft" onclick="envDel(${Number(e.id)})">Supprimer</button></span></div>`}).join('')||'<p>Aucune enveloppe pour le moment.</p>';
+ const total=envs().reduce((a,e)=>a+e.budget,0),inc=num(data.settings.monthlyIncome);if(total)$('envList').innerHTML+=`<p>Total prévu : <b>${fmt(total)}</b> · Revenu : ${fmt(inc)} · Hors enveloppes : ${fmt(inc-total)}</p>`;
+ document.body.dataset.state=$('available').textContent.trim().startsWith('-')?'alert':worst}
+const prevRender=render;render=function(){prevRender();envRender()};render();
+</script>
+<script>
+function foodCard(){
+ const t=today(),food=data.stock.filter(x=>!/salle de bain|garage/i.test(x.zone||'')),low=food.filter(x=>num(x.qty)<num(x.min));
+ const lim=new Date();lim.setDate(lim.getDate()+7);const soon=food.filter(x=>x.expiry&&num(x.qty)>0&&x.expiry<=dateString(lim));
+ const need=x=>num(x.min)-num(x.qty),cost=low.reduce((a,x)=>a+need(x)*num(x.price),0);
+ const spent=sum(currentExpenses().filter(x=>x.cat==='Alimentation'&&x.date<=t)),env=(data.envelopes||[]).find(x=>x.name==='Alimentation'),proj=data.estimates||[];
+ const line=(a,b)=>`<div class="list-item"><span>${a}</span><b>${b}</b></div>`;
+ let h='<h3>Maison</h3>'+line('Alimentation ce mois',fmt(spent)+(env?' / '+fmt(env.budget):''));
+ h+='<h3>À acheter ('+low.length+')</h3>'+(low.map(x=>line(esc(x.name),need(x)+' '+esc(x.unit||'')+' · '+fmt(need(x)*num(x.price)))).join('')||'<p>Rien sous le minimum.</p>');
+ if(low.length)h+=line('Coût estimé',fmt(cost))+'<button class="btn primary" onclick="refreshShopping();go(\'shopping\')">Mettre dans ma liste de courses</button>';
+ if(soon.length)h+='<h3>⚠️ À consommer vite</h3>'+soon.map(x=>line(esc(x.name),esc(x.expiry))).join('');
+ h+='<details><summary>Mon stock ('+food.length+' articles)</summary>'+food.map(x=>line(esc(x.name),num(x.qty)+' '+esc(x.unit||''))).join('')+'</details>';
+ if(proj.length)h+='<h3>Projets familiaux</h3>'+proj.map(x=>line(esc(x.name),fmt(x.amount))).join('')+line('Total des projets',fmt(sum(proj)));
+ return h}
+const lastRender=render;render=function(){lastRender();let c=$('food');if(!c){c=document.createElement('div');c.id='food';c.className='panel';$('v9').after(c)}c.innerHTML=foodCard()};render();
+</script>
+<style>#food{padding:16px;margin:14px 0}#food .list-item{display:flex;justify-content:space-between;gap:8px;margin:6px 0}#food summary{padding:12px 0}</style>
+<style>#quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#quick button{min-height:68px;background:#14302a;color:#e6fff7;border:1px solid #24524a;border-radius:4px 16px;font-size:14px}#quick b{display:block;font-size:22px}#food{scroll-margin-top:12px}</style>
+<script>
+const q=document.createElement('div');q.id='quick';
+[['✎','Dépense',quickAdd],['✉','Enveloppes',()=>go('envelopes')],['🛒','Courses',()=>go('shopping')],['▤','Stock',()=>go('homeStock')],['⌂','Maison',()=>$('food').scrollIntoView({behavior:'smooth'})],['↻','Charges',()=>go('recurring')]].forEach(([i,l,f])=>{const b=document.createElement('button');b.innerHTML='<b>'+i+'</b>'+l;b.onclick=f;q.appendChild(b)});
+document.querySelector('#home').prepend(q);
+</script>
+<style>header h1,header h1 *{background:none!important;color:#c6ff3d!important;-webkit-text-fill-color:#c6ff3d!important}</style>
+<style>.brand,.brand span{background:none!important;color:#c6ff3d!important;-webkit-text-fill-color:#c6ff3d!important}</style>
 </body></html>
