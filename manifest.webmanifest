@@ -1,18 +1,23 @@
 {
-  "name": "HOME OS — Gestion financière familiale",
+  "name": "HOME OS – Life Command Center",
   "short_name": "HOME OS",
-  "start_url": "./",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
-  "lang": "fr",
-  "description": "Gestion locale du budget, de la maison, des dettes, des abonnements et de la voiture.",
+  "orientation": "portrait",
+  "background_color": "#050817",
+  "theme_color": "#080b1b",
+  "description": "Gestion familiale locale : budget, stock, tickets et suivi des paiements récurrents.",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }

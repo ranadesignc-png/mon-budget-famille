@@ -24,3 +24,7 @@ Données :
 - Exporte régulièrement une sauvegarde JSON et garde-la dans un endroit sûr.
 
 Limite importante : les alertes d'échéance sont calculées lorsque HOME OS est ouvert. Cette PWA locale ne garantit pas l'envoi de notifications push lorsque Safari/l'application est fermé.
+
+
+V8.4 : tickets retirés (anciennes données conservées), restauration des sauvegardes HOME_OS_COMPLETE.
+V9 : reste par jour, revenus reçus/attendus, accueil, saisie rapide, suggestions, catégories en double fusionnées.
