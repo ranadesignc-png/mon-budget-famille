@@ -74,9 +74,9 @@ header{background:linear-gradient(120deg,#0c1530ee,#211044e8);border-bottom:1px 
 #recList .rec-actions .btn{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:10px 5px;font-size:10px;}
 #recList .rec-actions .btn:disabled{opacity:.4;}
 @media(min-width:600px){#recList .rec-actions{grid-template-columns:repeat(5,minmax(0,1fr));}}
-</style><meta name="theme-color" content="#07110f">
+</style><meta name="theme-color" content="#030714">
 </head><body>
-<header><div class="top"><div><div class="brand">Home <span>OS ✦</span></div><p class="sub">Your family, money & home — in one place</p></div><div class="badge">● HOME OS 10.2 · LOCAL</div></div></header>
+<header><div class="top"><div><div class="brand">Home <span>OS ✦</span></div><p class="sub">Your family, money & home — in one place</p></div><div class="badge">● HOME OS 10.4 · LOCAL</div></div></header>
 <main class="wrap">
 <div class="card global-search"><div class="row"><h3>⌕ Recherche universelle</h3><span class="pill">Tout HOME OS</span></div><input id="globalSearch" type="search" placeholder="Dépense, produit, personne, dette…" oninput="globalSearchRun(this.value)"><div id="globalSearchResults" class="search-results"></div></div>
 
@@ -122,7 +122,7 @@ header{background:linear-gradient(120deg,#0c1530ee,#211044e8);border-bottom:1px 
 </main>
 <div class="modal-backdrop" id="editModal" onclick="if(event.target===this)closeEditor()"><div class="edit-sheet"><div class="row"><div><span class="pill" id="editorType">ÉDITION</span><h3 id="editorTitle">Modifier</h3></div><button class="btn soft" onclick="closeEditor()">✕</button></div><div id="editorFields" class="form"></div><div class="modal-actions"><button class="btn soft" onclick="closeEditor()">Annuler</button><button class="btn primary" onclick="saveEditor()">Enregistrer</button></div></div></div>
 <div class="modal-backdrop" id="recPaymentModal" onclick="if(event.target===this)closeRecurringPayment()"><div class="edit-sheet"><div class="row"><div><span class="pill">CONFIRMATION DE PAIEMENT</span><h3 id="recPayTitle">Paiement</h3></div><button class="btn soft" onclick="closeRecurringPayment()">✕</button></div><p class="hint" id="recPayDue"></p><div class="form"><div class="field full"><label>Montant réellement payé (DT)</label><input id="recPayAmount" type="number" min="0.001" step="0.001"></div><div class="field full"><label>Date réelle du paiement</label><input id="recPayDate" type="date"></div><div class="field full"><label>Note / référence (facultatif)</label><input id="recPayNote" placeholder="Référence, moyen de paiement…"></div></div><div class="modal-actions"><button class="btn soft" onclick="closeRecurringPayment()">Annuler</button><button class="btn primary" onclick="confirmRecurringPayment()">✓ Confirmer le paiement</button></div></div></div>
-<nav class="bottom"><button class="active" data-page="home"><b>⬢</b>Accueil</button><button data-page="expenses"><b>≣</b>Opérations</button><button onclick="quickAdd()"><b>✎</b>Dépense</button><button data-page="envelopes"><b>✉</b>Enveloppes</button><button data-page="shopping"><b>⛶</b>Courses</button><button onclick="toggleMenu()"><b>▦</b>Menu</button></nav>
+<nav class="bottom"><button class="active" data-page="home"><b>⬢</b>Accueil</button><button data-page="expenses"><b>✎</b>Dépenses</button><button data-page="envelopes"><b>✉</b>Enveloppes</button><button data-page="shopping"><b>⛶</b>Courses</button><button onclick="toggleMenu()"><b>▦</b>Menu</button></nav>
 <script>
 const KEY='maisonOS_local_v1';const CATS=['Alimentation','Maison','Ménage & hygiène','Enfants','École','Abonnements','Électricité / eau / gaz','Internet / téléphone','Voiture','Carburant','Santé','Vêtements','Loisirs','Transport','Crédits / dettes','Épargne','Cadeaux','Vacances','Autre'];
 const fresh=()=>({expenses:[],incomes:[],debts:[],recurring:[],members:[{id:1,name:'Famille',role:'Commun'}],stock:[],shopping:[],estimates:[],receipts:[],trash:[],audit:[],stockMovements:[],settings:{monthlyIncome:3190,savingsGoal:10000,savingsCurrent:4200,budgetLimit:1950}});
@@ -266,22 +266,22 @@ render=function(){mergeCats();baseRender();let c=$('v9');if(!c){c=document.creat
 render();
 </script>
 <style id="robot">
-:root{--bg:#07110f;--bg2:#0b1916;--panel:#0e201c;--panel2:#0e201c;--line:#24524a;--txt:#e6fff7;--muted:#8fb8ad;--green:#c6ff3d;--pink:#2ee6c5;--blue:#2ee6c5;--violet:#1f8f7a;--cyan:#2ee6c5;--orange:#ffc233;--red:#ff5d5d;--core:#c6ff3d}
+:root{--bg:#030714;--bg2:#071027;--panel:#0a1430;--panel2:#0a1430;--line:#1d4ed8;--txt:#eaf6ff;--muted:#8fb0e0;--green:#00d4ff;--pink:#4d8dff;--blue:#4d8dff;--violet:#2456c9;--cyan:#4d8dff;--orange:#ffc233;--red:#ff5d5d;--core:#00d4ff}
 body[data-state=warn]{--core:#ffc233}body[data-state=alert]{--core:#ff5d5d}
-html,body{overflow-x:hidden;color:var(--txt);background:var(--bg) linear-gradient(#2ee6c50a 1px,transparent 1px) 0 0/100% 24px!important}
+html,body{overflow-x:hidden;color:var(--txt);background:var(--bg) linear-gradient(#4d8dff0a 1px,transparent 1px) 0 0/100% 24px!important}
 .hero,.panel,.card,#v9{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:4px 22px!important;box-shadow:none!important}
 .hero{border-top:3px solid var(--core)!important}.hero::before,.hero::after{display:none!important}
 #available,.big{font-family:ui-monospace,Menlo,monospace!important;color:var(--core)!important;-webkit-text-fill-color:currentColor;background:none!important}
 h2,h3{font-family:ui-monospace,Menlo,monospace;letter-spacing:.02em}
 .btn,nav button{border-radius:3px 12px!important;min-height:44px}
-.btn.primary{background:#c6ff3d!important;color:#07110f!important}
+.btn.primary{background:#00d4ff!important;color:#030714!important}
 #v9{padding:16px;margin:14px 0}#v9 .list-item,.env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:8px 0}
-header{background:#07110f!important;border-color:var(--line)!important}header *:not(h1){background-image:none!important}h1 span{background:none!important;color:#c6ff3d!important;-webkit-text-fill-color:#c6ff3d!important}input,select,textarea{background:#07110f!important;border-color:var(--line)!important}.badge,.tag,.btn.soft,nav.tabs button,[class*=search] span{background:#14302a!important;color:#e6fff7!important;border-color:var(--line)!important}nav.tabs button.active{background:#c6ff3d!important;color:#07110f!important}nav.bottom button.active,nav.bottom button.active b{color:#2ee6c5!important}
+header{background:#030714!important;border-color:var(--line)!important}header *:not(h1){background-image:none!important}h1 span{background:none!important;color:#00d4ff!important;-webkit-text-fill-color:#00d4ff!important}input,select,textarea{background:#030714!important;border-color:var(--line)!important}.badge,.tag,.btn.soft,nav.tabs button,[class*=search] span{background:#0f2150!important;color:#eaf6ff!important;border-color:var(--line)!important}nav.tabs button.active{background:#00d4ff!important;color:#030714!important}nav.bottom button.active,nav.bottom button.active b{color:#4d8dff!important}
 nav.tabs{display:none!important}
-nav.tabs.open{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:10px;right:10px;bottom:90px;max-height:70vh;overflow-y:auto;z-index:50;padding:14px;background:#0b1916;border:1px solid #2ee6c5;border-radius:4px 22px}
+nav.tabs.open{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:10px;right:10px;bottom:90px;max-height:70vh;overflow-y:auto;z-index:50;padding:14px;background:#071027;border:1px solid #4d8dff;border-radius:4px 22px}
 nav.tabs button{width:100%;white-space:normal}
-nav.bottom{grid-template-columns:repeat(6,minmax(0,1fr))!important;background:#0b1916!important}nav.bottom button{font-size:10px;padding:4px 0}
-.env{padding:12px;border:1px solid var(--line);border-radius:3px 14px}.gauge{width:100%;height:10px;background:#07110f}.gauge i{display:block;height:100%}
+nav.bottom{grid-template-columns:repeat(6,minmax(0,1fr))!important;background:#071027!important}nav.bottom button{font-size:10px;padding:4px 0}
+.env{padding:12px;border:1px solid var(--line);border-radius:3px 14px}.gauge{width:100%;height:10px;background:#030714}.gauge i{display:block;height:100%}
 </style>
 <script>
 function toggleMenu(){document.querySelector('nav.tabs').classList.toggle('open')}
@@ -293,7 +293,7 @@ function envDel(id){if(confirm('Supprimer cette enveloppe ? Les dépenses resten
 function envAuto(){const plan={Alimentation:800,Transport:200,Enfants:250,Maison:200,'Santé':100,Autre:150};const miss=Object.entries(plan).filter(([n])=>!envs().some(e=>e.name===n));if(!miss.length)return alert('Ces enveloppes existent déjà.');if(confirm('Plan de départ indicatif (DT/mois), modifiable :\n'+miss.map(x=>x.join(' : ')).join('\n'))){miss.forEach(([name,budget],i)=>envs().push({id:Date.now()+i,name,budget}));persist()}}
 function envRender(){const d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;let worst='ok';
  $('envList').innerHTML=envs().map(e=>{const cats=e.name==='Transport'?['Transport','Voiture','Carburant']:[e.name],used=sum(currentExpenses().filter(x=>cats.includes(x.cat)&&x.date<=today())),rest=e.budget-used,p=used/e.budget*100;const st=p>100?'alert':p>80?'warn':'ok';if(st==='alert'||(st==='warn'&&worst==='ok'))worst=st;
- return `<div class="env"><b>${esc(e.name)}</b><b>${fmt(rest)} restants</b><div class="gauge"><i style="width:${Math.min(100,p)}%;background:${st==='alert'?'#ff5d5d':st==='warn'?'#ffc233':'#c6ff3d'}"></i></div><small>${fmt(used)} / ${fmt(e.budget)} · ${rest>0?fmt(rest/left)+' par jour':'Stop : réduis ou transfère depuis une autre enveloppe'}</small><span><button class="btn soft" onclick="envEdit(${Number(e.id)})">Modifier</button> <button class="btn soft" onclick="envDel(${Number(e.id)})">Supprimer</button></span></div>`}).join('')||'<p>Aucune enveloppe pour le moment.</p>';
+ return `<div class="env"><b>${esc(e.name)}</b><b>${fmt(rest)} restants</b><div class="gauge"><i style="width:${Math.min(100,p)}%;background:${st==='alert'?'#ff5d5d':st==='warn'?'#ffc233':'#00d4ff'}"></i></div><small>${fmt(used)} / ${fmt(e.budget)} · ${rest>0?fmt(rest/left)+' par jour':'Stop : réduis ou transfère depuis une autre enveloppe'}</small><span><button class="btn soft" onclick="envEdit(${Number(e.id)})">Modifier</button> <button class="btn soft" onclick="envDel(${Number(e.id)})">Supprimer</button></span></div>`}).join('')||'<p>Aucune enveloppe pour le moment.</p>';
  const total=envs().reduce((a,e)=>a+e.budget,0),inc=num(data.settings.monthlyIncome);if(total)$('envList').innerHTML+=`<p>Total prévu : <b>${fmt(total)}</b> · Revenu : ${fmt(inc)} · Hors enveloppes : ${fmt(inc-total)}</p>`;
  document.body.dataset.state=$('available').textContent.trim().startsWith('-')?'alert':worst}
 const prevRender=render;render=function(){prevRender();envRender()};render();
@@ -315,12 +315,16 @@ function foodCard(){
 const lastRender=render;render=function(){lastRender();let c=$('food');if(!c){c=document.createElement('div');c.id='food';c.className='panel';$('v9').after(c)}c.innerHTML=foodCard()};render();
 </script>
 <style>#food{padding:16px;margin:14px 0}#food .list-item{display:flex;justify-content:space-between;gap:8px;margin:6px 0}#food summary{padding:12px 0}</style>
-<style>#quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#quick button{min-height:68px;background:#14302a;color:#e6fff7;border:1px solid #24524a;border-radius:4px 16px;font-size:14px}#quick b{display:block;font-size:22px}#food{scroll-margin-top:12px}</style>
+<style>#quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#quick button{min-height:68px;background:#0f2150;color:#eaf6ff;border:1px solid #1d4ed8;border-radius:4px 16px;font-size:14px}#quick b{display:block;font-size:22px}#food{scroll-margin-top:12px}</style>
 <script>
 const q=document.createElement('div');q.id='quick';
 [['✎','Dépense',quickAdd],['✉','Enveloppes',()=>go('envelopes')],['🛒','Courses',()=>go('shopping')],['▤','Stock',()=>go('homeStock')],['⌂','Maison',()=>$('food').scrollIntoView({behavior:'smooth'})],['↻','Charges',()=>go('recurring')]].forEach(([i,l,f])=>{const b=document.createElement('button');b.innerHTML='<b>'+i+'</b>'+l;b.onclick=f;q.appendChild(b)});
 document.querySelector('#home').prepend(q);
 </script>
-<style>header h1,header h1 *{background:none!important;color:#c6ff3d!important;-webkit-text-fill-color:#c6ff3d!important}</style>
-<style>.brand,.brand span{background:none!important;color:#c6ff3d!important;-webkit-text-fill-color:#c6ff3d!important}</style>
+<style>header h1,header h1 *{background:none!important;color:#00d4ff!important;-webkit-text-fill-color:#00d4ff!important}</style>
+<style>.brand,.brand span{background:none!important;color:#00d4ff!important;-webkit-text-fill-color:#00d4ff!important}</style>
+<style>nav.bottom{grid-template-columns:repeat(5,minmax(0,1fr))!important}</style>
+<style>.hero,.panel,.card,#v9,#food,#quick button{box-shadow:0 0 14px #00d4ff33,inset 0 0 18px #1d4ed822!important}
+#quick button b,.brand,#available,.big{text-shadow:0 0 12px #00d4ff!important}.btn.primary,nav.tabs button.active{box-shadow:0 0 16px #00d4ff88!important}
+.progress i{background:#00d4ff!important}nav.bottom{border-top:1px solid #00d4ff!important}</style>
 </body></html>
