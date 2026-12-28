@@ -33,3 +33,6 @@ IMPORTANT
 - La simulation annuelle ne modifie pas les soldes réels.
 - Une mise à jour ne doit pas remplacer la clé localStorage family_guard_v1.
 - Contrôle syntaxique JavaScript effectué. Le test final doit être fait sur ton Safari/iPhone et sur GitHub Pages après publication.
+
+
+CORRECTION v2.2 : la rubrique « Dépenses » a été retirée de la navigation principale. Depuis le tableau de bord ou la page Enveloppes, touche directement une enveloppe pour saisir une dépense ou un achat à ajouter au stock. L’historique reste consultable dans chaque enveloppe et dans les dernières opérations du tableau de bord.
