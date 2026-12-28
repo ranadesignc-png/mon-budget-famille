@@ -20,6 +20,26 @@ const log=(type,amount,label,date=today(),extra={})=>S.log.unshift({id:id(),type
 function form(title,fields,ok){const d=$('#d');d.innerHTML=`<form method="dialog"><h2>${title}</h2>${fields.map(([n,l,t='text',v='',opt])=>`<label>${l}${Array.isArray(t)?`<select name="${n}">${t.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input name="${n}" type="${t=='money'?'text':t}" ${t=='money'?'inputmode="decimal"':''} ${t=='number'?'step="any" min="0"':''} value="${esc(v)}" ${opt?'':'required'}>`}</label>`).join('')}<button class="y">Valider</button><button value="x" formnovalidate>Annuler</button></form>`;
  d.querySelector('form').onsubmit=e=>{e.preventDefault();d.close();if(e.submitter&&e.submitter.value=='x')return;op(()=>ok(Object.fromEntries(new FormData(e.target))))};d.showModal()}
 const desc=['label','Description'],money=['amount','Montant (DT)','money'],date=(l='Date')=>['date',l,'date',today()];
+function migrate(o){const d=o.data,M=v=>Math.round((+v||0)*1000),n=empty();
+ need(d&&Array.isArray(d.envelopes)&&Array.isArray(d.expenses),'Sauvegarde non reconnue.');
+ n.free=M(d.available);
+ n.env=d.envelopes.map(e=>{let bal=+e.budget||0;const spent=sum(d.expenses.filter(x=>x.envelope==e.id),x=>+x.amount);
+  if(spent){const r=prompt(`Solde actuel de « ${e.name} » (DT) ? Montant enregistré : ${bal} ; après dépenses déduites : ${(bal-spent).toFixed(3)}`,bal);need(r!==null,'Import annulé.');bal=parseFloat(r.replace(',','.'));need(bal>=0,'Solde invalide.')}
+  return{id:e.id,name:e.name,budget:M(e.budget),bal:M(bal),color:e.color,prio:1}});
+ if(+d.savings)n.save.push({id:id(),name:'Épargne',kind:'Épargne générale',bal:M(d.savings)});
+ (d.reserves||[]).forEach(r=>n.save.push({id:r.id,name:r.name,kind:'Réserve protégée',bal:M(r.amount),note:r.note}));
+ const F={monthly:1,quarterly:3,semiannual:6,yearly:12,once:0};
+ n.bills=(d.bills||[]).map(b=>({id:String(b.id),name:b.name,amount:M(b.amount),months:F[b.freq]??0,date:b.due,prov:M(b.reserveBalance),paid:b.active===false||(!F[b.freq]&&!!b.lastPaid)}));
+ (d.debts||[]).forEach(x=>n[x.type=='receive'?'claims':'debts'].push({id:String(x.id),name:x.person,total:M(x.amount),left:M(x.amount)-M(x.paid),date:x.due||''}));
+ (d.receivables||[]).forEach(x=>n.claims.push({id:String(x.id||id()),name:x.person||x.name,total:M(x.amount),left:M(x.amount)-M(x.paid||x.received),date:x.due||x.date||''}));
+ n.stock=(d.stock||[]).map(p=>({id:String(p.id),name:p.name,cat:p.zone,unit:p.unit,qty:+p.qty,min:+p.min,price:p.price}));
+ n.goals=(d.projects||[]).map(p=>({id:String(p.id),name:p.name,start:0,cur:0,target:+p.amount,date:'',hist:[]}));
+ const L=(type,x,label,extra)=>n.log.push({id:String(x.id),type,amount:M(x.amount),label,date:x.date,...extra});
+ d.expenses.forEach(x=>L('dépense',x,x.name,{env:x.envelope,cat:x.cat,note:x.note,person:x.person}));
+ (d.incomes||[]).forEach(x=>L('revenu',x,x.label||x.name||x.source||'Revenu'));
+ (d.transfers||[]).forEach(x=>L('transfert',x,x.label));
+ (d.ledger||[]).filter(x=>x.kind=='paiement_charge'&&!d.expenses.some(e=>e.billId==x.ref&&e.date==x.date)).forEach(x=>L('dépense',x,x.label));
+ n.log.sort((x,y)=>String(y.date).localeCompare(String(x.date)));return n}
 const A={
 revenu:()=>form('Revenu',[money,date(),['label','Source'],['kind','Type',[['Salaire','Salaire'],['Autre','Autre']]],['note','Note','text','',1]],f=>{const m=amt(f.amount);S.free+=m;log('revenu',m,f.label,f.date,{kind:f.kind,note:f.note})}),
 env:i=>{const e=find('env',i)||{};form('Enveloppe',[['name','Nom','text',e.name],['budget','Budget (DT)','money',e.budget?e.budget/1000:''],['color','Couleur','color',e.color||'#ffc934'],['prio','Priorité (1 = haute)','number',e.prio||1]],f=>{const x=find('env',i);const v={name:f.name,budget:amt(f.budget),color:f.color,prio:+f.prio};x?Object.assign(x,v):S.env.push({id:id(),bal:0,...v})})},
@@ -47,7 +67,7 @@ upd:i=>form('Progression',[['v','Valeur actuelle','number',find('goals',i).cur]]
 del:v=>{const[k,i]=v.split(':');confirm('Supprimer ?')&&op(()=>{const x=find(k,i);S.free+=x.bal||x.prov||0;S[k]=S[k].filter(y=>y.id!=i)})},
 undo:()=>{if(!undo.length)return alert('Rien à annuler.');if(confirm('Annuler la dernière action ?')){S=JSON.parse(undo.pop());persist();draw()}},
 export:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(locked?localStorage.getItem(KEY):{...root,life31:S})],{type:'application/json'}));a.download='family-guard-'+today()+'.json';a.click()},
-import:()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());need(o&&o.life31&&Number.isInteger(o.life31.free)&&Object.entries(empty()).every(([k,v])=>!Array.isArray(v)||Array.isArray(o.life31[k])),'Fichier non reconnu.');if(!confirm('Remplacer les données actuelles ?'))return;localStorage.setItem(KEY+'_avant_import',localStorage.getItem(KEY)||'');root=o;S=o.life31;locked=false;undo=[];persist();draw()}catch(e){alert(e.message)}};i.click()},
+import:()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{let o=JSON.parse(await i.files[0].text());if(o&&o.app=='FAMILY_GUARD'&&o.data)o={import21:o,life31:migrate(o)};need(o&&o.life31&&Number.isInteger(o.life31.free)&&Object.entries(empty()).every(([k,v])=>!Array.isArray(v)||Array.isArray(o.life31[k])),'Fichier non reconnu.');if(!confirm('Remplacer les données actuelles ?'))return;localStorage.setItem(KEY+'_avant_import',localStorage.getItem(KEY)||'');root=o;S=o.life31;locked=false;undo=[];persist();draw()}catch(e){alert(e.message)}};i.click()},
 per:v=>{per=+v;draw()},go:v=>{page=+v;draw();scrollTo(0,0)}
 };
 const b=(a,v,l,c='')=>`<button class="${c}" data-a="${a}" data-v="${v}">${l}</button>`;
@@ -55,7 +75,7 @@ const card=(t,s,x='')=>`<div class="c"><b>${esc(t)}</b><small>${esc(s)}</small>$
 const list=(a,f,none='Rien d’enregistré.')=>a.length?a.map(f).join(''):`<small>${none}</small>`;
 const since=n=>{const d=new Date(Date.now()-(n-1)*864e5);return d.toISOString().slice(0,10)};
 const total=(t,f)=>sum(S.log.filter(x=>x.type==t&&f(x)),x=>x.amount);
-const goal=g=>{const p=g.target==g.start?0:Math.max(0,Math.min(100,Math.round((g.cur-g.start)/(g.target-g.start)*100)));return card(g.name,`${g.cur} / ${g.target} · ${p} % · limite ${g.date}${p<100&&g.date<today()?' · en retard':''}`,`<progress max="100" value="${p}"></progress>${b('upd',g.id,'Mettre à jour')}${b('del','goals:'+g.id,'Supprimer')}`)};
+const goal=g=>{const p=g.target==g.start?0:Math.max(0,Math.min(100,Math.round((g.cur-g.start)/(g.target-g.start)*100)));return card(g.name,`${g.cur} / ${g.target} · ${p} % · limite ${g.date||'non fixée'}${p<100&&g.date&&g.date<today()?' · en retard':''}`,`<progress max="100" value="${p}"></progress>${b('upd',g.id,'Mettre à jour')}${b('del','goals:'+g.id,'Supprimer')}`)};
 const hist=a=>list(a.slice(0,15),x=>card(x.label,`${x.date} · ${x.type} · ${dt(x.amount)}`));
 const pages=[
 ()=>{const month=x=>x.date.startsWith(today().slice(0,7)),prot=x=>x.kind=='Réserve protégée';
