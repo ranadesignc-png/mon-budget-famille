@@ -1,32 +1,45 @@
-FAMILY GUARD v1.5 — GitHub Pages
+FAMILY GUARD v2.0 — GitHub Pages
 
 CONTENU
-- index.html : application complète HTML/CSS/JS, sans framework ni installation.
-- donnees_initiales.js : données de départ conservées.
+- index.html : application complète HTML/CSS/JavaScript natif.
+- donnees_initiales.js : données de démarrage d'origine.
+- LISEZ-MOI.txt : instructions.
 
-INSTALLATION
-1. Décompressez l’archive.
-2. Remplacez les fichiers à la racine du dépôt GitHub Pages.
-3. Ne placez pas les fichiers dans un sous-dossier.
-4. Ouvrez l’application avec un paramètre anti-cache : ?v=15.
+INSTALLATION / MISE À JOUR
+1. Télécharge et décompresse l'archive.
+2. Fais d'abord une sauvegarde JSON depuis l'ancienne application.
+3. Dans le dépôt GitHub Pages, remplace index.html, donnees_initiales.js et LISEZ-MOI.txt à la racine.
+4. Ne change pas le nom de la clé localStorage : family_guard_v1. Les données locales déjà présentes dans le même navigateur sont conservées.
+5. Recharge l'application avec ?v=20 (par exemple https://<utilisateur>.github.io/<depot>/?v=20).
+6. Si tu changes d'appareil ou de navigateur, utilise Importer pour restaurer ton fichier JSON.
 
-DONNÉES ET MISE À JOUR
-- La clé localStorage family_guard_v1 est conservée pour retrouver les données locales des versions précédentes.
-- Exportez une sauvegarde JSON avant toute mise à jour.
-- Les données restent sur l’appareil et le navigateur ; elles ne se synchronisent pas automatiquement.
-- Les nouveaux champs de provisions et d’objectifs mensuels sont ajoutés sans effacer les données existantes.
+FONCTIONS
+- Pilotage : disponible, épargne, dettes à payer, créances à recevoir, provisions et alertes.
+- Enveloppes libres : création, modification, alimentation et objectifs mensuels ; aucune division imposée en 4 semaines.
+- Revenus : enregistrement manuel, répartition selon les règles configurées et plafonnée au montant disponible.
+- Dépenses : historique, catégories, enveloppes et liaison facultative au stock.
+- Charges : fréquence mensuelle, trimestrielle ou annuelle ; provisions séparées du paiement réel pour éviter le double débit.
+- Stock maison et liste de courses.
+- Dettes et créances : ajout, modification, suppression, règlements partiels et historique.
+- Réserves protégées et projets familiaux.
+- Plan annuel : simulation de décembre 2026 à décembre 2027, revenus modifiables, dépenses/factures/imprévus, remboursement du rouge, épargne et marge estimée.
+- Apprentissage : affichage des dépenses réelles par mois ; aucune extrapolation présentée comme fiable quand l'historique est insuffisant.
+- Export/import JSON.
 
-CHANGEMENTS v1.5
-- Enveloppes suggérées : Alimentation, Santé, Maison, Voiture, Enfants, Famille, Personnel, Femme et Loisirs. Elles sont facultatives et modifiables.
-- Chaque enveloppe peut avoir un objectif mensuel et être alimentée automatiquement à la réception d’un revenu.
-- Les charges récurrentes peuvent être provisionnées automatiquement à chaque revenu : montant mensuel calculé selon leur fréquence.
-- Lors du paiement d’une charge, la provision est utilisée en premier ; seul le complément éventuel est déduit du disponible.
-- Affichage des provisions déjà constituées et du montant à provisionner par mois.
-- Répartition effectuée dans l’ordre : charges provisionnées, puis enveloppes automatiques ; le reliquat reste disponible.
-- Les montants et règles restent réglables ; aucune répartition n’est effectuée sans l’enregistrement d’un revenu.
+PLAN ANNUEL INITIAL
+- Décembre 2026 : 2 450 DT.
+- Janvier 2027 : 2 450 DT.
+- Février à décembre 2027 : 2 000 DT/mois.
+- Hypothèses modifiables : dépenses familiales 1 500 DT/mois, provisions de charges 160,660 DT/mois, imprévus 100 DT/mois.
+- Remboursement initial proposé : 600 DT en décembre, 500 DT en janvier, 200 DT en février. Les montants sont modifiables.
+- Épargne supplémentaire proposée : 100 DT/mois à partir de mars.
+- Épargne de départ protégée : 1 500 DT ; cash de fin de mois illustratif : 600 DT ; réserve Maman : 200 DT.
+- Les 800 DT à recevoir (Gad et Ziko) ne sont pas inclus dans l'argent disponible.
 
 IMPORTANT
-- Les enveloppes existantes conservent leurs budgets et dépenses. Configurez leurs objectifs mensuels si vous souhaitez l’alimentation automatique.
-- Les anciennes charges sont éligibles à la provision automatique par défaut. Vérifiez leur réglage dans « Charges & abonnements » avant d’enregistrer votre premier revenu dans v1.5.
-- Les provisions de charges constituent une somme réservée, pas une dépense supplémentaire. Le paiement réel est comptabilisé une seule fois.
-- La sauvegarde JSON reste fortement recommandée avant mise à jour.
+- Le Plan annuel est une simulation : il ne crée ni dépense, ni remboursement, ni transfert réel.
+- Les hypothèses du plan sont distinctes des soldes réels de l'application.
+- Les données restent locales dans le navigateur ; il n'y a pas de synchronisation automatique entre appareils.
+- Toujours exporter une sauvegarde JSON avant une mise à jour.
+- Vérifie les anciennes charges et leurs options de provision avant le premier revenu enregistré.
+- Cette version a été contrôlée syntaxiquement ; un test final sur Safari/iPhone et sur ton GitHub Pages reste à effectuer après installation.
