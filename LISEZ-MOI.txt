@@ -1,45 +1,35 @@
-FAMILY GUARD v2.0 — GitHub Pages
+FAMILY GUARD v2.1 — GitHub Pages
 
-CONTENU
-- index.html : application complète HTML/CSS/JavaScript natif.
-- donnees_initiales.js : données de démarrage d'origine.
-- LISEZ-MOI.txt : instructions.
+MISE À JOUR
+1. Fais une sauvegarde JSON depuis l'application actuelle.
+2. Décompresse cette archive.
+3. Remplace index.html, donnees_initiales.js et LISEZ-MOI.txt à la racine de ton dépôt GitHub Pages.
+4. Conserve le nom de la clé localStorage family_guard_v1 : les données locales du même navigateur sont reprises.
+5. Recharge le site avec ?v=21 (ex. https://utilisateur.github.io/depot/?v=21).
+6. Si tu changes de navigateur/appareil, utilise Importer pour restaurer ton JSON.
 
-INSTALLATION / MISE À JOUR
-1. Télécharge et décompresse l'archive.
-2. Fais d'abord une sauvegarde JSON depuis l'ancienne application.
-3. Dans le dépôt GitHub Pages, remplace index.html, donnees_initiales.js et LISEZ-MOI.txt à la racine.
-4. Ne change pas le nom de la clé localStorage : family_guard_v1. Les données locales déjà présentes dans le même navigateur sont conservées.
-5. Recharge l'application avec ?v=20 (par exemple https://<utilisateur>.github.io/<depot>/?v=20).
-6. Si tu changes d'appareil ou de navigateur, utilise Importer pour restaurer ton fichier JSON.
+NOUVEAUTÉS v2.1 — UTILISATION DES ENVELOPPES
+- Touche une enveloppe pour ouvrir sa fiche et saisir directement une dépense.
+- Pour un achat alimentaire ou domestique, choisis « Achat à ajouter au stock », indique le produit, la quantité et l'unité.
+- Si le produit existe déjà, sélectionne-le : sa quantité augmente. Sinon, il est créé dans le stock.
+- Le montant est débité une seule fois de l'enveloppe. L'ajout au stock ne crée aucun deuxième débit.
+- Les dépenses dépassant le reste demandent une confirmation.
 
-FONCTIONS
-- Pilotage : disponible, épargne, dettes à payer, créances à recevoir, provisions et alertes.
-- Enveloppes libres : création, modification, alimentation et objectifs mensuels ; aucune division imposée en 4 semaines.
-- Revenus : enregistrement manuel, répartition selon les règles configurées et plafonnée au montant disponible.
-- Dépenses : historique, catégories, enveloppes et liaison facultative au stock.
-- Charges : fréquence mensuelle, trimestrielle ou annuelle ; provisions séparées du paiement réel pour éviter le double débit.
-- Stock maison et liste de courses.
-- Dettes et créances : ajout, modification, suppression, règlements partiels et historique.
-- Réserves protégées et projets familiaux.
-- Plan annuel : simulation de décembre 2026 à décembre 2027, revenus modifiables, dépenses/factures/imprévus, remboursement du rouge, épargne et marge estimée.
-- Apprentissage : affichage des dépenses réelles par mois ; aucune extrapolation présentée comme fiable quand l'historique est insuffisant.
+ARGENT NON DÉPENSÉ
+- Par défaut, le reste reste dans l'enveloppe et se reporte au mois suivant. Aucun reset automatique.
+- Depuis la fiche d'une enveloppe, « Gérer l'argent restant » permet de déplacer une partie ou la totalité vers le disponible général, l'épargne ou une autre enveloppe.
+- Le mouvement est confirmé par l'utilisateur et conservé dans l'historique des transferts.
+- Tu peux aussi simplement ne rien faire : l'argent reste affecté à son enveloppe.
+
+AUTRES FONCTIONS CONSERVÉES
+- Revenus réels saisis manuellement et propositions de répartition.
+- Enveloppes personnalisables, charges et provisions, stock et liste de courses.
+- Dettes à payer et sommes à recevoir, réserves protégées, projets familiaux.
+- Simulation annuelle indépendante des soldes réels.
 - Export/import JSON.
 
-PLAN ANNUEL INITIAL
-- Décembre 2026 : 2 450 DT.
-- Janvier 2027 : 2 450 DT.
-- Février à décembre 2027 : 2 000 DT/mois.
-- Hypothèses modifiables : dépenses familiales 1 500 DT/mois, provisions de charges 160,660 DT/mois, imprévus 100 DT/mois.
-- Remboursement initial proposé : 600 DT en décembre, 500 DT en janvier, 200 DT en février. Les montants sont modifiables.
-- Épargne supplémentaire proposée : 100 DT/mois à partir de mars.
-- Épargne de départ protégée : 1 500 DT ; cash de fin de mois illustratif : 600 DT ; réserve Maman : 200 DT.
-- Les 800 DT à recevoir (Gad et Ziko) ne sont pas inclus dans l'argent disponible.
-
 IMPORTANT
-- Le Plan annuel est une simulation : il ne crée ni dépense, ni remboursement, ni transfert réel.
-- Les hypothèses du plan sont distinctes des soldes réels de l'application.
-- Les données restent locales dans le navigateur ; il n'y a pas de synchronisation automatique entre appareils.
-- Toujours exporter une sauvegarde JSON avant une mise à jour.
-- Vérifie les anciennes charges et leurs options de provision avant le premier revenu enregistré.
-- Cette version a été contrôlée syntaxiquement ; un test final sur Safari/iPhone et sur ton GitHub Pages reste à effectuer après installation.
+- Les données restent locales dans le navigateur ; pas de synchronisation automatique entre appareils.
+- La simulation annuelle ne modifie pas les soldes réels.
+- Une mise à jour ne doit pas remplacer la clé localStorage family_guard_v1.
+- Contrôle syntaxique JavaScript effectué. Le test final doit être fait sur ton Safari/iPhone et sur GitHub Pages après publication.
