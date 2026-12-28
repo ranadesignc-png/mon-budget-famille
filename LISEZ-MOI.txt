@@ -1,31 +1,21 @@
-FAMILY GUARD — LIFE OS v3.0 ANIME SPORT EDITION
+FAMILY GUARD — LIFE OS v3.2 ANIME PREMIUM
 
-MISE À JOUR GITHUB PAGES
-1. Exporte une sauvegarde JSON depuis l’application avant la mise à jour.
-2. Décompresse l’archive.
-3. Remplace les fichiers de l’application à la racine du dépôt : index.html, donnees_initiales.js et LISEZ-MOI.txt.
-4. Publie les changements sur GitHub Pages.
-5. Recharge l’application avec ?v=30 à la fin de l’adresse pour éviter l’ancien cache Safari.
+DIRECTION VISUELLE
+Refonte inspirée de la maquette validée : univers anime nocturne, paysage illustré, bleu cobalt profond, cartes glassmorphism, icônes colorées par enveloppe, actions dorées et navigation iPhone à cinq entrées.
 
-NOUVEAUTÉS v3.0
-- Thème Anime Nightscape × Neon Glass : ambiance nocturne, halos colorés, cartes lumineuses et icônes expressives.
-- Nouveau module SPORT : création de programmes par objectif, niveau, fréquence et durée.
-- Modèles de séances générés selon l’objectif : course 10 km, endurance, renforcement, remise en forme, mobilité.
-- Enregistrement des séances : activité, date, durée, distance, séries, répétitions, effort ressenti et notes.
-- Résultats automatiques : nombre de séances, temps total, distance cumulée, allure moyenne lorsque les distances sont renseignées, comparaison des 7 derniers jours.
-- Conseils de progression prudents basés sur les séances enregistrées. Ils ne remplacent pas un avis médical.
-- Les programmes et séances sportives sont sauvegardés dans les données locales et inclus dans les sauvegardes JSON.
-- Compatibilité avec les données précédentes : la clé localStorage family_guard_v1 est conservée. Les anciens budgets, enveloppes et historiques ne sont pas volontairement réinitialisés.
+INSTALLATION GITHUB PAGES
+1. Exporte une sauvegarde JSON depuis l’application.
+2. Décompresse cette archive.
+3. Remplace index.html, donnees_initiales.js, LISEZ-MOI.txt et conserve anime_nightscape.png au même niveau.
+4. Publie les fichiers sur GitHub Pages.
+5. Recharge Safari avec ?v=32 à la fin de l’adresse.
 
-UTILISATION DU MODULE SPORT
-1. Ouvre l’onglet Sport.
-2. Choisis « Créer un plan », renseigne ton objectif, ton niveau, le nombre de séances et leur durée.
-3. Enregistre chaque entraînement dans « Enregistrer une séance ».
-4. Associe-le à ton programme si nécessaire.
-5. Consulte les statistiques et l’historique pour mesurer les résultats.
+FONCTIONS CONSERVÉES
+- Revenus variables, enveloppes, dépenses depuis les enveloppes et reports de soldes.
+- Charges et abonnements, provisions, dettes et créances, réserves, stock et liste de courses.
+- Simulation budgétaire, apprentissage des dépenses, activités et habitudes, chronomètre, achats évités.
+- Programmes sportifs, journal de séances et statistiques de progression.
+- Sauvegarde et restauration JSON. Clé locale family_guard_v1 conservée.
 
-IMPORTANT
-- Les programmes générés constituent une trame de départ. Adapte les séances à ta condition, ton expérience et ta récupération.
-- N’augmente pas brutalement le volume. Arrête l’exercice en cas de douleur inhabituelle.
-- Les données restent dans le navigateur de cet appareil. Exporte régulièrement une sauvegarde JSON.
-- Le contrôle final doit être effectué sur Safari/iPhone après publication GitHub Pages.
+NOTE
+Les montants affichés sont calculés depuis les données réellement enregistrées dans le navigateur. Aucune valeur fictive de la maquette n’est imposée à ton budget. Le test visuel et fonctionnel final reste à effectuer sur Safari/iPhone après publication.
