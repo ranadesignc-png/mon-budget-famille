@@ -1,4 +1,4 @@
-FAMILY GUARD v1.4 — GitHub Pages
+FAMILY GUARD v1.5 — GitHub Pages
 
 CONTENU
 - index.html : application complète HTML/CSS/JS, sans framework ni installation.
@@ -8,22 +8,25 @@ INSTALLATION
 1. Décompressez l’archive.
 2. Remplacez les fichiers à la racine du dépôt GitHub Pages.
 3. Ne placez pas les fichiers dans un sous-dossier.
-4. Ouvrez l’application avec un paramètre anti-cache, par exemple ?v=14.
+4. Ouvrez l’application avec un paramètre anti-cache : ?v=15.
 
 DONNÉES ET MISE À JOUR
-- La clé localStorage family_guard_v1 est conservée pour retrouver les données locales de la v1.3.
+- La clé localStorage family_guard_v1 est conservée pour retrouver les données locales des versions précédentes.
 - Exportez une sauvegarde JSON avant toute mise à jour.
 - Les données restent sur l’appareil et le navigateur ; elles ne se synchronisent pas automatiquement.
-- L’import contrôle la structure et télécharge une copie de sécurité avant remplacement.
+- Les nouveaux champs de provisions et d’objectifs mensuels sont ajoutés sans effacer les données existantes.
 
-CHANGEMENTS v1.4
-- Affichage revu : cartes plus lisibles, espacements améliorés, meilleure adaptation iPhone et actions plus accessibles.
-- Dettes et créances séparées en deux panneaux : « Ce que je dois payer » et « Ce qu’on me doit ».
-- Indicateurs : reste à payer, reste à recevoir et solde net attendu.
-- Chaque engagement peut être modifié, supprimé ou consulté dans son historique.
-- Type d’engagement et montant déjà réglé sont protégés lorsqu’un historique de mouvements existe, afin d’éviter de fausser les soldes.
-- Suppression d’une fiche d’engagement : les mouvements financiers déjà effectués et le disponible ne sont pas modifiés.
-- Réserves et projets présentés dans des cartes distinctes ; projets modifiables et supprimables.
+CHANGEMENTS v1.5
+- Enveloppes suggérées : Alimentation, Santé, Maison, Voiture, Enfants, Famille, Personnel, Femme et Loisirs. Elles sont facultatives et modifiables.
+- Chaque enveloppe peut avoir un objectif mensuel et être alimentée automatiquement à la réception d’un revenu.
+- Les charges récurrentes peuvent être provisionnées automatiquement à chaque revenu : montant mensuel calculé selon leur fréquence.
+- Lors du paiement d’une charge, la provision est utilisée en premier ; seul le complément éventuel est déduit du disponible.
+- Affichage des provisions déjà constituées et du montant à provisionner par mois.
+- Répartition effectuée dans l’ordre : charges provisionnées, puis enveloppes automatiques ; le reliquat reste disponible.
+- Les montants et règles restent réglables ; aucune répartition n’est effectuée sans l’enregistrement d’un revenu.
 
 IMPORTANT
-Les montants « déjà payé / déjà reçu » saisis à la création décrivent une situation antérieure et ne modifient pas le disponible. Seuls les nouveaux remboursements ou encaissements enregistrés dans l’application modifient le disponible.
+- Les enveloppes existantes conservent leurs budgets et dépenses. Configurez leurs objectifs mensuels si vous souhaitez l’alimentation automatique.
+- Les anciennes charges sont éligibles à la provision automatique par défaut. Vérifiez leur réglage dans « Charges & abonnements » avant d’enregistrer votre premier revenu dans v1.5.
+- Les provisions de charges constituent une somme réservée, pas une dépense supplémentaire. Le paiement réel est comptabilisé une seule fois.
+- La sauvegarde JSON reste fortement recommandée avant mise à jour.
