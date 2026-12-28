@@ -1,19 +1,22 @@
-FAMILY GUARD v2.1 — GitHub Pages
+FAMILY GUARD — LIFE OS v2.3 PREMIUM
 
 MISE À JOUR
 1. Fais une sauvegarde JSON depuis l'application actuelle.
 2. Décompresse cette archive.
 3. Remplace index.html, donnees_initiales.js et LISEZ-MOI.txt à la racine de ton dépôt GitHub Pages.
 4. Conserve le nom de la clé localStorage family_guard_v1 : les données locales du même navigateur sont reprises.
-5. Recharge le site avec ?v=21 (ex. https://utilisateur.github.io/depot/?v=21).
+5. Recharge le site avec ?v=23 (ex. https://utilisateur.github.io/depot/?v=23).
 6. Si tu changes de navigateur/appareil, utilise Importer pour restaurer ton JSON.
 
-NOUVEAUTÉS v2.1 — UTILISATION DES ENVELOPPES
+NOUVEAUTÉS v2.3 — DESIGN PREMIUM & ENVELOPPES
+- Design premium Midnight Glass : fond bleu nuit, cartes verre fumé, accent bleu glacier discret, navigation active raffinée.
+- Le menu Dépenses séparé est retiré : le point d’entrée principal est l’enveloppe.
 - Touche une enveloppe pour ouvrir sa fiche et saisir directement une dépense.
 - Pour un achat alimentaire ou domestique, choisis « Achat à ajouter au stock », indique le produit, la quantité et l'unité.
 - Si le produit existe déjà, sélectionne-le : sa quantité augmente. Sinon, il est créé dans le stock.
 - Le montant est débité une seule fois de l'enveloppe. L'ajout au stock ne crée aucun deuxième débit.
 - Les dépenses dépassant le reste demandent une confirmation.
+- Chaque dépense rapide conserve automatiquement la date, l’heure locale et l’horodatage technique.
 
 ARGENT NON DÉPENSÉ
 - Par défaut, le reste reste dans l'enveloppe et se reporte au mois suivant. Aucun reset automatique.
@@ -32,7 +35,4 @@ IMPORTANT
 - Les données restent locales dans le navigateur ; pas de synchronisation automatique entre appareils.
 - La simulation annuelle ne modifie pas les soldes réels.
 - Une mise à jour ne doit pas remplacer la clé localStorage family_guard_v1.
-- Contrôle syntaxique JavaScript effectué. Le test final doit être fait sur ton Safari/iPhone et sur GitHub Pages après publication.
-
-
-CORRECTION v2.2 : la rubrique « Dépenses » a été retirée de la navigation principale. Depuis le tableau de bord ou la page Enveloppes, touche directement une enveloppe pour saisir une dépense ou un achat à ajouter au stock. L’historique reste consultable dans chaque enveloppe et dans les dernières opérations du tableau de bord.
+- La clé localStorage family_guard_v1 est conservée. Les anciennes données restent dans le navigateur. Le test final doit être fait sur ton Safari/iPhone et sur GitHub Pages après publication.
