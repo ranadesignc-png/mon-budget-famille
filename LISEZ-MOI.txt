@@ -1,38 +1,31 @@
-FAMILY GUARD — LIFE OS v2.3 PREMIUM
+FAMILY GUARD — LIFE OS v3.0 ANIME SPORT EDITION
 
-MISE À JOUR
-1. Fais une sauvegarde JSON depuis l'application actuelle.
-2. Décompresse cette archive.
-3. Remplace index.html, donnees_initiales.js et LISEZ-MOI.txt à la racine de ton dépôt GitHub Pages.
-4. Conserve le nom de la clé localStorage family_guard_v1 : les données locales du même navigateur sont reprises.
-5. Recharge le site avec ?v=23 (ex. https://utilisateur.github.io/depot/?v=23).
-6. Si tu changes de navigateur/appareil, utilise Importer pour restaurer ton JSON.
+MISE À JOUR GITHUB PAGES
+1. Exporte une sauvegarde JSON depuis l’application avant la mise à jour.
+2. Décompresse l’archive.
+3. Remplace les fichiers de l’application à la racine du dépôt : index.html, donnees_initiales.js et LISEZ-MOI.txt.
+4. Publie les changements sur GitHub Pages.
+5. Recharge l’application avec ?v=30 à la fin de l’adresse pour éviter l’ancien cache Safari.
 
-NOUVEAUTÉS v2.3 — DESIGN PREMIUM & ENVELOPPES
-- Design premium Midnight Glass : fond bleu nuit, cartes verre fumé, accent bleu glacier discret, navigation active raffinée.
-- Le menu Dépenses séparé est retiré : le point d’entrée principal est l’enveloppe.
-- Touche une enveloppe pour ouvrir sa fiche et saisir directement une dépense.
-- Pour un achat alimentaire ou domestique, choisis « Achat à ajouter au stock », indique le produit, la quantité et l'unité.
-- Si le produit existe déjà, sélectionne-le : sa quantité augmente. Sinon, il est créé dans le stock.
-- Le montant est débité une seule fois de l'enveloppe. L'ajout au stock ne crée aucun deuxième débit.
-- Les dépenses dépassant le reste demandent une confirmation.
-- Chaque dépense rapide conserve automatiquement la date, l’heure locale et l’horodatage technique.
+NOUVEAUTÉS v3.0
+- Thème Anime Nightscape × Neon Glass : ambiance nocturne, halos colorés, cartes lumineuses et icônes expressives.
+- Nouveau module SPORT : création de programmes par objectif, niveau, fréquence et durée.
+- Modèles de séances générés selon l’objectif : course 10 km, endurance, renforcement, remise en forme, mobilité.
+- Enregistrement des séances : activité, date, durée, distance, séries, répétitions, effort ressenti et notes.
+- Résultats automatiques : nombre de séances, temps total, distance cumulée, allure moyenne lorsque les distances sont renseignées, comparaison des 7 derniers jours.
+- Conseils de progression prudents basés sur les séances enregistrées. Ils ne remplacent pas un avis médical.
+- Les programmes et séances sportives sont sauvegardés dans les données locales et inclus dans les sauvegardes JSON.
+- Compatibilité avec les données précédentes : la clé localStorage family_guard_v1 est conservée. Les anciens budgets, enveloppes et historiques ne sont pas volontairement réinitialisés.
 
-ARGENT NON DÉPENSÉ
-- Par défaut, le reste reste dans l'enveloppe et se reporte au mois suivant. Aucun reset automatique.
-- Depuis la fiche d'une enveloppe, « Gérer l'argent restant » permet de déplacer une partie ou la totalité vers le disponible général, l'épargne ou une autre enveloppe.
-- Le mouvement est confirmé par l'utilisateur et conservé dans l'historique des transferts.
-- Tu peux aussi simplement ne rien faire : l'argent reste affecté à son enveloppe.
-
-AUTRES FONCTIONS CONSERVÉES
-- Revenus réels saisis manuellement et propositions de répartition.
-- Enveloppes personnalisables, charges et provisions, stock et liste de courses.
-- Dettes à payer et sommes à recevoir, réserves protégées, projets familiaux.
-- Simulation annuelle indépendante des soldes réels.
-- Export/import JSON.
+UTILISATION DU MODULE SPORT
+1. Ouvre l’onglet Sport.
+2. Choisis « Créer un plan », renseigne ton objectif, ton niveau, le nombre de séances et leur durée.
+3. Enregistre chaque entraînement dans « Enregistrer une séance ».
+4. Associe-le à ton programme si nécessaire.
+5. Consulte les statistiques et l’historique pour mesurer les résultats.
 
 IMPORTANT
-- Les données restent locales dans le navigateur ; pas de synchronisation automatique entre appareils.
-- La simulation annuelle ne modifie pas les soldes réels.
-- Une mise à jour ne doit pas remplacer la clé localStorage family_guard_v1.
-- La clé localStorage family_guard_v1 est conservée. Les anciennes données restent dans le navigateur. Le test final doit être fait sur ton Safari/iPhone et sur GitHub Pages après publication.
+- Les programmes générés constituent une trame de départ. Adapte les séances à ta condition, ton expérience et ta récupération.
+- N’augmente pas brutalement le volume. Arrête l’exercice en cas de douleur inhabituelle.
+- Les données restent dans le navigateur de cet appareil. Exporte régulièrement une sauvegarde JSON.
+- Le contrôle final doit être effectué sur Safari/iPhone après publication GitHub Pages.
